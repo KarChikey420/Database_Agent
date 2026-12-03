@@ -87,6 +87,12 @@ class LangChainModel:
                 else:
                     messages = [SystemMessage(content=instruction), *messages]
                 result = structured.invoke(messages)
+            elif self.settings.llm_provider == "gemini":
+                # The pinned Gemini adapter leaves tool calls optional for Gemini 3 models.
+                structured = client.bind_tools([schema], tool_choice=schema.__name__) | PydanticToolsParser(
+                    tools=[schema], first_tool_only=True,
+                )
+                result = structured.invoke(messages)
             else:
                 result = client.with_structured_output(schema, method="function_calling").invoke(messages)
             if isinstance(result, ProviderSQLDraft):

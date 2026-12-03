@@ -64,3 +64,8 @@ A synthetic request with the configured provider returned HTTP 402. The chat str
 ## SambaNova provider
 
 The local demo selects SambaNova with `gpt-oss-120b`. Its provider-specific field takes precedence and `LLM_API_KEY` also works for SambaNova. The full suite passed with 40 tests and 3 skipped after adding the provider. Six focused tests passed after adding the alternative key name and billing-error handling. A synthetic live request using `LLM_API_KEY` reached SambaNova and returned HTTP 402 Payment Required. Live generation depends on the SambaCloud account accepting requests.
+
+
+## Gemini structured replies
+
+Gemini 3.5 Flash-Lite now requires the named response function for query plans and SQL drafts. A live streaming chat on the temporary demo database asked for clarification on an ambiguous maximum and returned 241 for a specified order-item total. The backend suite returned 43 passed and 3 skipped.
