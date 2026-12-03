@@ -1,0 +1,13 @@
+.env
+.venv
+.tooling
+.git
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+**/dist
+**/test-results
+*.db
+*.db-*
+data
+chroma_data

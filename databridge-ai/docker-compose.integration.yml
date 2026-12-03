@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: databridge_test
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_ADMIN_PASSWORD:-}
+    ports:
+      - "127.0.0.1:55432:5432"
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: databridge_test
+      MYSQL_ROOT_PASSWORD: ${TEST_MYSQL_ADMIN_PASSWORD:-}
+    ports:
+      - "127.0.0.1:53306:3306"
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    profiles: ["sqlserver"]
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${TEST_MSSQL_ADMIN_PASSWORD:-}
+    ports:
+      - "127.0.0.1:51433:1433"

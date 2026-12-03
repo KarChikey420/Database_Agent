@@ -1,0 +1,12 @@
+fastapi==0.116.1
+uvicorn==0.35.0
+pydantic==2.11.9
+pydantic-settings==2.10.1
+cryptography==45.0.7
+PyJWT==2.10.1
+
+-r requirements-db.txt
+-r requirements-agent.txt
+-r requirements-rag.txt
+-r requirements-embeddings.txt
+-r requirements-export.txt
